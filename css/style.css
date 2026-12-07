@@ -557,3 +557,423 @@ select:focus-visible {
 
 }
 
+
+/* =========================
+   14. Detail Page
+   ========================= */
+
+.detail-page {
+    padding-top: var(--spacing-xl);
+    padding-bottom: var(--spacing-xl);
+}
+
+
+/* Breadcrumb */
+
+.breadcrumb-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+    font-size: 14px;
+    color: var(--muted-text);
+    margin-bottom: var(--spacing-lg);
+}
+
+.breadcrumb-nav a {
+    color: var(--text-color);
+    text-decoration: underline;
+}
+
+
+/* Detail Heading */
+
+.detail-heading {
+    margin-bottom: var(--spacing-lg);
+}
+
+.detail-heading h1 {
+    font-size: 32px;
+    margin-bottom: var(--spacing-sm);
+}
+
+.detail-lead {
+    color: var(--muted-text);
+    font-size: 18px;
+}
+
+
+/* Drink Image */
+
+.detail-image {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: var(--radius);
+}
+
+
+/* Detail Sections */
+
+.detail-section {
+    margin-top: var(--spacing-xl);
+    margin-bottom: var(--spacing-xl);
+}
+
+.detail-section h2 {
+    font-size: 24px;
+    margin-bottom: var(--spacing-md);
+}
+
+.detail-section p {
+    margin-bottom: var(--spacing-md);
+}
+
+.key-points {
+    padding-left: var(--spacing-lg);
+}
+
+.key-points li {
+    margin-bottom: var(--spacing-sm);
+}
+
+
+/* FAQ Accordion */
+
+#faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+#faq-list .accordion-item {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+#faq-list .accordion-header {
+    padding: var(--spacing-md);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-color);
+    cursor: pointer;
+}
+
+#faq-list .accordion-header:hover {
+    background-color: var(--hero-bg);
+}
+
+#faq-list .accordion-body {
+    padding: var(--spacing-md);
+    border-top: 1px solid var(--border-color);
+    color: var(--text-color);
+}
+
+
+/* Drink Information Sidebar */
+
+.drink-information {
+    background-color: var(--hero-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: var(--spacing-lg);
+}
+
+.drink-information h2 {
+    font-size: 24px;
+    margin-top: 0;
+    margin-bottom: var(--spacing-lg);
+}
+
+
+/* Custom CSS Grid */
+
+.facts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.fact-item {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: var(--spacing-md);
+}
+
+.fact-item h3 {
+    font-size: 14px;
+    color: var(--muted-text);
+    margin-top: 0;
+    margin-bottom: var(--spacing-sm);
+}
+
+.fact-item p {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+}
+
+
+/* Drink Metadata */
+
+.drink-metadata dt {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--muted-text);
+    margin-bottom: 4px;
+}
+
+.drink-metadata dd {
+    margin-left: 0;
+    margin-bottom: var(--spacing-md);
+}
+
+
+/* Custom Flexbox */
+
+.detail-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-lg);
+}
+
+.detail-actions .btn {
+    width: 100%;
+}
+
+
+/* Back to Menu */
+
+.back-to-menu {
+    margin-top: var(--spacing-xl);
+}
+
+
+/* Keyboard Focus */
+
+#faq-list summary:focus-visible {
+    outline: 3px solid #B88A5A;
+    outline-offset: -3px;
+}
+
+
+/* Tablet and Desktop */
+
+@media (min-width: 768px) {
+
+    .detail-heading h1 {
+        font-size: 36px;
+    }
+
+    .detail-image {
+        height: 360px;
+    }
+
+}
+
+
+/* Desktop */
+
+@media (min-width: 1200px) {
+
+    .detail-heading h1 {
+        font-size: 44px;
+    }
+
+    .detail-image {
+        height: 420px;
+    }
+
+}
+
+/* =========================
+   15. Contact Page
+   ========================= */
+
+.contact-page {
+    padding-top: var(--spacing-xl);
+    padding-bottom: var(--spacing-xl);
+}
+
+
+/* Contact Heading */
+
+.contact-heading {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+}
+
+.contact-heading h1 {
+    font-size: 32px;
+    margin-bottom: var(--spacing-sm);
+}
+
+.contact-heading p {
+    color: var(--muted-text);
+    font-size: 16px;
+}
+
+
+/* Contact Form Container */
+
+.contact-form-wrapper {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: var(--spacing-lg);
+    background-color: var(--hero-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+}
+
+.required-note {
+    font-size: 14px;
+    color: var(--muted-text);
+    margin-bottom: var(--spacing-lg);
+}
+
+
+/* Form Groups */
+
+.form-group {
+    margin-bottom: var(--spacing-lg);
+}
+
+.contact-form-wrapper .form-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: var(--spacing-sm);
+}
+
+
+/* Form Inputs */
+
+.contact-form-wrapper .form-control,
+.contact-form-wrapper .form-select {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    color: var(--text-color);
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+}
+
+.contact-form-wrapper .form-control::placeholder {
+    color: var(--muted-text);
+}
+
+.contact-form-wrapper textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+
+/* Input Focus */
+
+.contact-form-wrapper .form-control:focus,
+.contact-form-wrapper .form-select:focus {
+    border-color: #B88A5A;
+    outline: 2px solid #B88A5A;
+    outline-offset: 2px;
+}
+
+
+/* Character Counter */
+
+.char-count {
+    text-align: right;
+    font-size: 14px;
+    color: var(--muted-text);
+    margin-top: var(--spacing-sm);
+    margin-bottom: 0;
+}
+
+.char-count.is-near-limit {
+    font-weight: 700;
+}
+
+
+/* Consent Checkbox */
+
+.consent-group {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-lg);
+}
+
+.consent-group .form-check-input {
+    flex-shrink: 0;
+    accent-color: #6F4E37;
+}
+
+.consent-group .form-check-label {
+    font-size: 14px;
+    color: var(--text-color);
+}
+
+
+/* Send Button */
+
+.send-btn {
+    width: 100%;
+}
+
+
+/* Confirmation Dialog */
+
+.confirmation-dialog {
+    width: calc(100% - 32px);
+    max-width: 440px;
+    padding: var(--spacing-xl);
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    text-align: center;
+    margin: auto;
+}
+
+.confirmation-dialog h2 {
+    margin-bottom: var(--spacing-md);
+}
+
+.confirmation-dialog p {
+    margin-bottom: var(--spacing-lg);
+}
+
+.confirmation-dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+
+/* Tablet and Desktop */
+
+@media (min-width: 768px) {
+
+    .contact-heading h1 {
+        font-size: 36px;
+    }
+
+    .contact-form-wrapper {
+        padding: var(--spacing-xl);
+    }
+
+}
+
+
+/* Desktop */
+
+@media (min-width: 1200px) {
+
+    .contact-heading h1 {
+        font-size: 44px;
+    }
+
+}
