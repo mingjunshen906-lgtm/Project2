@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Drink Details | Campus Café</title>
+
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body data-page="detail">
+
+    <!-- Navigation Bar -->
+
+    <header>
+        <nav class="navbar md:navbar-expand site-navbar">
+            <div class="container">
+
+                <a class="navbar-brand" href="index.html">
+                    Campus Café
+                </a>
+
+                <!-- Mobile Menu Button -->
+
+                <button class="navbar-toggler"
+                    type="button"
+                    commandfor="mobile-menu"
+                    command="show-modal"
+                    aria-label="Open navigation menu">
+                    Menu
+                </button>
+
+                <!-- Desktop Navigation -->
+
+                <div class="navbar-collapse">
+                    <ul class="navbar-nav">
+
+                        <li>
+                            <a class="nav-link" href="index.html">
+                                Home
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="nav-link active"
+                                href="detail.html"
+                                aria-current="page">
+                                Details
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="nav-link" href="contact.html">
+                                Contact
+                            </a>
+                        </li>
+
+                    </ul>
+                </div>
+
+                <!-- Dark Mode and Saved Counter -->
+
+                <div class="nav-actions">
+
+                    <button id="theme-toggle"
+                        class="btn"
+                        type="button"
+                        aria-pressed="false">
+                        Dark mode
+                    </button>
+
+                    <span class="saved-badge">
+                        Saved:
+                        <span id="saved-count" aria-live="polite">0</span>
+                    </span>
+
+                </div>
+
+            </div>
+        </nav>
+    </header>
+
+
+    <!-- Mobile Navigation Drawer -->
+
+    <dialog id="mobile-menu"
+        class="drawer"
+        aria-labelledby="drawer-title">
+
+        <div class="drawer-header">
+
+            <h2 id="drawer-title">Menu</h2>
+
+            <button class="btn"
+                type="button"
+                commandfor="mobile-menu"
+                command="close">
+                Close
+            </button>
+
+        </div>
+
+        <div class="drawer-body">
+            <ul class="navbar-nav">
+
+                <li>
+                    <a class="nav-link" href="index.html">
+                        Home
+                    </a>
+                </li>
+
+                <li>
+                    <a class="nav-link active"
+                        href="detail.html"
+                        aria-current="page">
+                        Details
+                    </a>
+                </li>
+
+                <li>
+                    <a class="nav-link" href="contact.html">
+                        Contact
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+
+    </dialog>
+
+
+    <!-- Main Content -->
+
+    <main class="container detail-page">
+
+        <!-- Breadcrumb Navigation -->
+
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+
+            <a href="index.html">Home</a>
+
+            <span aria-hidden="true"> / </span>
+
+            <span aria-current="page">Drink Details</span>
+
+        </nav>
+
+
+        <!-- Drink Title and Description -->
+
+        <section class="detail-heading">
+
+            <h1 id="detail-title">Drink Details</h1>
+
+            <p id="detail-lead" class="detail-lead"></p>
+
+        </section>
+
+
+        <!-- Responsive Two-column Layout -->
+
+        <div class="row g-4">
+
+            <!-- Left Column -->
+
+            <div class="col-12 md:col-8">
+
+                <!-- Drink Image -->
+
+                <img id="detail-image"
+                    class="detail-image"
+                    src="images/coffee1.jpeg"
+                    alt="A cup of Caffè Latte">
+
+
+                <!-- Overview Section -->
+
+                <section class="detail-section">
+
+                    <h2>Overview</h2>
+
+                    <p id="overview-first"></p>
+
+                    <div id="overview-more" hidden></div>
+
+                    <button id="read-more-btn"
+                        class="btn btn-outline theme-primary"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="overview-more">
+                        Read more
+                    </button>
+
+                </section>
+
+
+                <!-- Key Points Section -->
+
+                <section class="detail-section">
+
+                    <h2>Key Points</h2>
+
+                    <ul id="key-points" class="key-points">
+                        <!-- Generated by JavaScript -->
+                    </ul>
+
+                </section>
+
+
+                <!-- FAQ Accordion -->
+
+                <section class="detail-section">
+
+                    <h2>Frequently Asked Questions</h2>
+
+                    <div id="faq-list" class="accordion">
+                        <!-- Generated by JavaScript -->
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- Right Column -->
+
+            <aside class="col-12 md:col-4">
+
+                <section class="drink-information">
+
+                    <h2>Drink Information</h2>
+
+                    <!-- Custom CSS Grid -->
+
+                    <div class="facts-grid">
+
+                        <div class="fact-item">
+                            <h3>Price</h3>
+                            <p id="meta-price"></p>
+                        </div>
+
+                        <div class="fact-item">
+                            <h3>Size</h3>
+                            <p id="meta-size"></p>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Additional Drink Information -->
+
+                    <dl class="drink-metadata">
+
+                        <dt>Category</dt>
+                        <dd id="meta-category"></dd>
+
+                        <dt>Caffeine</dt>
+                        <dd id="meta-caffeine"></dd>
+
+                        <dt>Ingredients</dt>
+                        <dd id="meta-ingredients"></dd>
+
+                    </dl>
+
+
+                    <!-- Action Buttons -->
+
+                    <div class="detail-actions">
+
+                        <button id="detail-save"
+                            class="btn btn-outline theme-primary save-btn"
+                            type="button"
+                            aria-pressed="false">
+                            Save
+                        </button>
+
+                        <a id="contact-link"
+                            class="btn btn-solid theme-primary"
+                            href="contact.html">
+                            Contact us
+                        </a>
+
+                    </div>
+
+                </section>
+
+            </aside>
+
+        </div>
+
+
+        <!-- Return to Homepage -->
+
+        <div class="back-to-menu">
+
+            <a href="index.html#menu"
+                class="btn btn-outline theme-primary">
+                Back to menu
+            </a>
+
+        </div>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer class="site-footer">
+
+        <div class="container footer-content">
+
+            <p>&copy; 2026 Campus Café</p>
+
+            <a href="contact.html">Contact</a>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JavaScript Files -->
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+
+</html>
