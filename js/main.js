@@ -3,7 +3,9 @@
 // Features: dark mode, saved drinks, mobile navigation,
 // character counter, and Read More / Show Less.
 
-// Storage settings
+
+/* Storage Settings */
+
 const STORAGE_KEYS = {
     saved: "cafe-saved-ids",
     theme: "cafe-theme"
@@ -57,6 +59,53 @@ function getQueryNumber(name) {
 }
 
 
+/* Mobile Navigation */
+
+// Open and close the mobile navigation drawer.
+function initMobileMenu() {
+    const drawer = document.getElementById("mobile-menu");
+
+    const openButton =
+        document.getElementById("menu-open") ||
+        document.querySelector(".navbar-toggler");
+
+    const closeButton =
+        document.getElementById("menu-close") ||
+        document.querySelector("#mobile-menu .drawer-header button");
+
+    if (!drawer || !openButton || !closeButton) {
+        return;
+    }
+
+    // Avoid conflicts with native command attributes.
+    openButton.removeAttribute("commandfor");
+    openButton.removeAttribute("command");
+
+    closeButton.removeAttribute("commandfor");
+    closeButton.removeAttribute("command");
+
+    openButton.setAttribute("aria-expanded", "false");
+    openButton.setAttribute("aria-controls", "mobile-menu");
+
+    openButton.addEventListener("click", function () {
+        if (!drawer.open) {
+            drawer.showModal();
+        }
+
+        openButton.setAttribute("aria-expanded", "true");
+    });
+
+    closeButton.addEventListener("click", function () {
+        drawer.close();
+    });
+
+    // Reset the menu state when the drawer closes.
+    drawer.addEventListener("close", function () {
+        openButton.setAttribute("aria-expanded", "false");
+    });
+}
+
+
 /* Dark Mode */
 
 // Apply the selected theme and update the button.
@@ -69,6 +118,7 @@ function applyTheme(theme) {
 
     if (button) {
         button.setAttribute("aria-pressed", String(isDark));
+
         button.textContent = isDark
             ? "Light mode"
             : "Dark mode";
@@ -91,6 +141,7 @@ function initTheme() {
             const next = current === "dark" ? "light" : "dark";
 
             applyTheme(next);
+
             writeStorage(STORAGE_KEYS.theme, next);
         });
     }
@@ -111,6 +162,7 @@ function loadSavedIds() {
                 return findDrink(id);
             })
             : [];
+
     } catch (error) {
         return [];
     }
@@ -134,6 +186,15 @@ function applySaveButtonState(button, isSaved) {
     button.classList.toggle("btn-solid", isSaved);
     button.classList.toggle("btn-outline", !isSaved);
     button.classList.toggle("saved", isSaved);
+
+    const drink = findDrink(Number(button.dataset.id));
+
+    if (drink) {
+        button.setAttribute(
+            "aria-label",
+            (isSaved ? "Saved " : "Save ") + drink.title
+        );
+    }
 }
 
 // Synchronize all Save buttons with the saved list.
@@ -269,13 +330,17 @@ function initDetail() {
     document.getElementById("detail-lead").textContent =
         drink.description;
 
+
     // Drink image
+
     const image = document.getElementById("detail-image");
 
     image.src = drink.image;
     image.alt = drink.alt;
 
+
     // Overview
+
     document.getElementById("overview-first").textContent =
         drink.overview[0];
 
@@ -284,13 +349,17 @@ function initDetail() {
             return "<p>" + paragraph + "</p>";
         }).join("");
 
+
     // Key points
+
     document.getElementById("key-points").innerHTML =
         drink.keyPoints.map(function (point) {
             return "<li>" + point + "</li>";
         }).join("");
 
+
     // FAQ accordion
+
     document.getElementById("faq-list").innerHTML =
         drink.faq.map(function (item, index) {
             return `
@@ -310,7 +379,9 @@ function initDetail() {
             `;
         }).join("");
 
+
     // Drink information
+
     document.getElementById("meta-category").textContent =
         drink.category;
 
@@ -326,11 +397,15 @@ function initDetail() {
     document.getElementById("meta-ingredients").textContent =
         drink.ingredients;
 
+
     // Contact link
+
     document.getElementById("contact-link").href =
         "contact.html?drink=" + drink.id;
 
+
     // Save button
+
     const saveButton = document.getElementById("detail-save");
 
     saveButton.dataset.id = drink.id;
@@ -416,14 +491,18 @@ function initContact() {
             `;
         }).join("");
 
+
     // Select the drink when arriving from a detail page.
+
     const chosen = findDrink(getQueryNumber("drink"));
 
     if (chosen) {
         topic.value = chosen.title;
     }
 
+
     // Character counter
+
     const message = document.getElementById("message");
 
     message.maxLength = MESSAGE_LIMIT;
@@ -432,7 +511,9 @@ function initContact() {
 
     updateCharCount();
 
+
     // Contact form validation
+
     const form = document.getElementById("contact-form");
     const dialog = document.getElementById("confirm-dialog");
 
@@ -465,6 +546,7 @@ function initContact() {
 
 // Run shared features and page-specific functions.
 function init() {
+    initMobileMenu();
     initTheme();
     initSaveButtons();
 
@@ -472,8 +554,10 @@ function init() {
 
     if (page === "hub") {
         initHub();
+
     } else if (page === "detail") {
         initDetail();
+
     } else if (page === "contact") {
         initContact();
     }
