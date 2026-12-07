@@ -1,0 +1,351 @@
+
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact | Campus Café</title>
+
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body data-page="contact">
+
+    <!-- Navigation Bar -->
+
+    <header>
+        <nav class="navbar md:navbar-expand site-navbar">
+            <div class="container">
+
+                <a class="navbar-brand" href="index.html">
+                    Campus Café
+                </a>
+
+                <!-- Mobile Menu Button -->
+
+                <button id="menu-open"
+                    class="navbar-toggler"
+                    type="button"
+                    aria-label="Open navigation menu"
+                    aria-controls="mobile-menu"
+                    aria-haspopup="dialog">
+                    Menu
+                </button>
+
+                <!-- Desktop Navigation -->
+
+                <div class="navbar-collapse">
+
+                    <ul class="navbar-nav">
+
+                        <li>
+                            <a class="nav-link" href="index.html">
+                                Home
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="nav-link" href="detail.html">
+                                Details
+                            </a>
+                        </li>
+
+                        <li>
+                            <a class="nav-link active"
+                                href="contact.html"
+                                aria-current="page">
+                                Contact
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+                <!-- Dark Mode and Saved Counter -->
+
+                <div class="nav-actions">
+
+                    <button id="theme-toggle"
+                        class="btn"
+                        type="button"
+                        aria-pressed="false">
+                        Dark mode
+                    </button>
+
+                    <span class="saved-badge">
+                        Saved:
+                        <span id="saved-count" aria-live="polite">0</span>
+                    </span>
+
+                </div>
+
+            </div>
+        </nav>
+    </header>
+
+
+    <!-- Mobile Navigation Drawer -->
+
+    <dialog id="mobile-menu"
+        class="drawer"
+        aria-labelledby="drawer-title">
+
+        <div class="drawer-header">
+
+            <h2 id="drawer-title">Menu</h2>
+
+            <button id="menu-close"
+                class="btn btn-outline theme-primary"
+                type="button">
+                Close
+            </button>
+
+        </div>
+
+        <div class="drawer-body">
+
+            <ul class="navbar-nav">
+
+                <li>
+                    <a class="nav-link" href="index.html">
+                        Home
+                    </a>
+                </li>
+
+                <li>
+                    <a class="nav-link" href="detail.html">
+                        Details
+                    </a>
+                </li>
+
+                <li>
+                    <a class="nav-link active"
+                        href="contact.html"
+                        aria-current="page">
+                        Contact
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- Main Content -->
+
+    <main class="container contact-page">
+
+        <!-- Page Heading -->
+
+        <section class="contact-heading">
+
+            <h1>Contact Us</h1>
+
+            <p>
+                Have a question about our drinks?
+                We'd love to hear from you.
+            </p>
+
+        </section>
+
+
+        <!-- Contact Form -->
+
+        <section class="contact-form-wrapper">
+
+            <form id="contact-form">
+
+                <p class="required-note">
+                    Fields marked with * are required.
+                </p>
+
+
+                <!-- First Name and Last Name -->
+
+                <div class="row g-3">
+
+                    <div class="col-12 md:col-6 form-group">
+
+                        <label for="first-name" class="form-label">
+                            First Name *
+                        </label>
+
+                        <input type="text"
+                            id="first-name"
+                            name="first-name"
+                            class="form-control"
+                            placeholder="First name"
+                            autocomplete="given-name"
+                            required>
+
+                    </div>
+
+                    <div class="col-12 md:col-6 form-group">
+
+                        <label for="last-name" class="form-label">
+                            Last Name *
+                        </label>
+
+                        <input type="text"
+                            id="last-name"
+                            name="last-name"
+                            class="form-control"
+                            placeholder="Last name"
+                            autocomplete="family-name"
+                            required>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Email Address -->
+
+                <div class="form-group">
+
+                    <label for="email" class="form-label">
+                        Email Address *
+                    </label>
+
+                    <input type="email"
+                        id="email"
+                        name="email"
+                        class="form-control"
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                        required>
+
+                </div>
+
+
+                <!-- Topic Selection -->
+
+                <div class="form-group">
+
+                    <label for="topic" class="form-label">
+                        Topic *
+                    </label>
+
+                    <select id="topic"
+                        name="topic"
+                        class="form-select"
+                        required>
+
+                        <!-- Options generated by JavaScript -->
+
+                        <option value="">Select a topic</option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Message -->
+
+                <div class="form-group">
+
+                    <label for="message" class="form-label">
+                        Message *
+                    </label>
+
+                    <textarea id="message"
+                        name="message"
+                        class="form-control"
+                        rows="6"
+                        maxlength="500"
+                        placeholder="Write your message here..."
+                        aria-describedby="char-count"
+                        required></textarea>
+
+                    <!-- Character Counter -->
+
+                    <p id="char-count" class="char-count">
+                        0 / 500 characters
+                    </p>
+
+                </div>
+
+
+                <!-- Consent Checkbox -->
+
+                <div class="form-check consent-group">
+
+                    <input type="checkbox"
+                        id="consent"
+                        name="consent"
+                        class="form-check-input"
+                        required>
+
+                    <label for="consent" class="form-check-label">
+                        I agree to be contacted regarding my message. *
+                    </label>
+
+                </div>
+
+
+                <!-- Submit Button -->
+
+                <button type="submit"
+                    class="btn btn-solid theme-primary send-btn">
+                    Send Message
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+    <!-- Confirmation Dialog -->
+
+    <dialog id="confirm-dialog"
+        class="confirmation-dialog"
+        aria-labelledby="confirm-title">
+
+        <h2 id="confirm-title">Thank You!</h2>
+
+        <p id="confirm-text"></p>
+
+        <form method="dialog">
+
+            <button type="submit"
+                class="btn btn-solid theme-primary">
+                Close
+            </button>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- Footer -->
+
+    <footer class="site-footer">
+
+        <div class="container footer-content">
+
+            <p>&copy; 2026 Campus Café</p>
+
+            <a href="contact.html">Contact</a>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JavaScript Files -->
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+
+</html>
