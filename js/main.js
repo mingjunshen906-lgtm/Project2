@@ -1,8 +1,7 @@
-// main.js - all interactivity for Campus Craft Workshops.
-// Needs js/data.js to be loaded first (it defines the `workshops` array).
-// Features: dark mode toggle, saved counter, live character counter,
-// Read more / Show less toggle, and an Open now / Closed status from Date.
-
+// main.js - All interactivity for Campus Café.
+// Requires js/data.js, which defines the drinks array.
+// Features: dark mode, saved drinks, mobile navigation,
+// character counter, and Read More / Show Less.
 
 // Storage settings
 const STORAGE_KEYS = {
