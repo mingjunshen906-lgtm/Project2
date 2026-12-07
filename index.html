@@ -5,15 +5,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Campus Café | Home</title>
 
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
 
-<body>
+<body data-page="hub">
 
     <!-- Navigation Bar -->
+
     <header>
         <nav class="navbar md:navbar-expand site-navbar">
             <div class="container">
@@ -22,33 +24,51 @@
                     Campus Café
                 </a>
 
-                <button class="navbar-toggler"
+                <!-- Mobile Menu Button -->
+
+                <button id="menu-open"
+                    class="navbar-toggler"
                     type="button"
                     aria-label="Open navigation menu"
-                    commandfor="mobile-menu"
-                    command="show-modal">
+                    aria-controls="mobile-menu"
+                    aria-haspopup="dialog">
                     Menu
                 </button>
 
+                <!-- Desktop Navigation -->
+
                 <div class="navbar-collapse">
+
                     <ul class="navbar-nav">
+
                         <li>
                             <a class="nav-link active"
                                 href="index.html"
-                                aria-current="page">Home</a>
+                                aria-current="page">
+                                Home
+                            </a>
                         </li>
+
                         <li>
-                            <a class="nav-link"
-                                href="detail.html">Details</a>
+                            <a class="nav-link" href="detail.html">
+                                Details
+                            </a>
                         </li>
+
                         <li>
-                            <a class="nav-link"
-                                href="contact.html">Contact</a>
+                            <a class="nav-link" href="contact.html">
+                                Contact
+                            </a>
                         </li>
+
                     </ul>
+
                 </div>
 
+                <!-- Dark Mode and Saved Counter -->
+
                 <div class="nav-actions">
+
                     <button id="theme-toggle"
                         class="btn"
                         type="button"
@@ -57,54 +77,78 @@
                     </button>
 
                     <span class="saved-badge">
-                        Saved: <span id="saved-count">0</span>
+                        Saved:
+                        <span id="saved-count" aria-live="polite">0</span>
                     </span>
+
                 </div>
 
             </div>
         </nav>
-
-        <!-- Mobile Navigation Drawer -->
-        <dialog id="mobile-menu" class="drawer">
-            <div class="drawer-header">
-                <h2>Campus Café</h2>
-
-                <button class="btn"
-                    type="button"
-                    commandfor="mobile-menu"
-                    command="close"
-                    aria-label="Close navigation menu">
-                    Close
-                </button>
-            </div>
-
-            <div class="drawer-body">
-                <ul class="navbar-nav">
-                    <li>
-                        <a class="nav-link active"
-                            href="index.html"
-                            aria-current="page">Home</a>
-                    </li>
-                    <li>
-                        <a class="nav-link"
-                            href="detail.html">Details</a>
-                    </li>
-                    <li>
-                        <a class="nav-link"
-                            href="contact.html">Contact</a>
-                    </li>
-                </ul>
-            </div>
-        </dialog>
     </header>
+
+
+    <!-- Mobile Navigation Drawer -->
+
+    <dialog id="mobile-menu"
+        class="drawer"
+        aria-labelledby="drawer-title">
+
+        <div class="drawer-header">
+
+            <h2 id="drawer-title">Menu</h2>
+
+            <button id="menu-close"
+                class="btn btn-outline theme-primary"
+                type="button">
+                Close
+            </button>
+
+        </div>
+
+        <div class="drawer-body">
+
+            <ul class="navbar-nav">
+
+                <li>
+                    <a class="nav-link active"
+                        href="index.html"
+                        aria-current="page">
+                        Home
+                    </a>
+                </li>
+
+                <li>
+                    <a class="nav-link" href="detail.html">
+                        Details
+                    </a>
+                </li>
+
+                <li>
+                    <a class="nav-link" href="contact.html">
+                        Contact
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- Main Content -->
 
     <main class="container">
 
         <!-- Hero Section -->
+
         <section class="hero-section my-4">
+
             <div class="row align-items-center">
 
                 <div class="col-12 md:col-6 hero-content">
+
                     <p class="hero-label">
                         YOUR CAMPUS COFFEE BREAK
                     </p>
@@ -120,16 +164,24 @@
                         class="btn btn-solid theme-primary">
                         View menu
                     </a>
+
                 </div>
 
                 <div class="col-12 md:col-6 hero-media">
-                    <img src="images/banner1.jpg" class="hero-image" alt="Warm and cozy café interior">
+
+                    <img src="images/banner1.jpg"
+                        class="hero-image"
+                        alt="Warm and cozy café interior">
+
                 </div>
 
             </div>
+
         </section>
 
+
         <!-- Drink Menu Section -->
+
         <section id="menu" class="menu-section my-4">
 
             <h2>Explore our menu</h2>
@@ -138,16 +190,24 @@
                 Discover eight drinks and save your favourites.
             </p>
 
-            <!-- Drink cards will be generated by JavaScript -->
+            <!-- Drink cards are generated by JavaScript -->
+
             <div id="card-container" class="row g-4">
             </div>
+
+            <noscript>
+                <p>Please enable JavaScript to view our drink menu.</p>
+            </noscript>
 
         </section>
 
     </main>
 
+
     <!-- Footer -->
+
     <footer class="site-footer">
+
         <div class="container footer-content">
 
             <p>&copy; 2026 Campus Café</p>
@@ -155,13 +215,16 @@
             <a href="contact.html">Contact</a>
 
         </div>
+
     </footer>
 
+
     <!-- JavaScript Files -->
+
     <script src="js/bootstrap.bundle.min.js"></script>
-    <script type="module" src="js/main.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
 
 </body>
 
 </html>
-
